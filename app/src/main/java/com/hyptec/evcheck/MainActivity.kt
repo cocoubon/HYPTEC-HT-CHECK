@@ -2,12 +2,17 @@ package com.hyptec.evcheck
 
 import android.Manifest
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
@@ -36,9 +41,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        applySystemBarInsets()
         bindViews()
 
         obdReader = ObdReadOnlyReader(this) { state ->
@@ -70,6 +77,21 @@ class MainActivity : AppCompatActivity() {
                 Manifest.permission.BLUETOOTH_CONNECT
             )
         )
+    }
+
+    private fun applySystemBarInsets() {
+        val root = findViewById<View>(R.id.rootScroll)
+        val basePad = (16 * resources.displayMetrics.density).toInt()
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.updatePadding(
+                left = basePad + bars.left,
+                top = basePad + bars.top,
+                right = basePad + bars.right,
+                bottom = basePad + bars.bottom
+            )
+            insets
+        }
     }
 
     private fun bindViews() {
