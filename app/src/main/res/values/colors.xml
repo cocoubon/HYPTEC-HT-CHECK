@@ -10,4 +10,5 @@
     <color name="text_primary">#F1F5F9</color>
     <color name="text_secondary">#94A3B8</color>
     <color name="ring_track">#1E293B</color>
+    <color name="ic_launcher_background">#071018</color>
 </resources>
