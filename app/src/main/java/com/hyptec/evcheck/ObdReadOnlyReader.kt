@@ -10,6 +10,7 @@ import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
+import android.os.Build
 import java.util.UUID
 
 class ObdReadOnlyReader(
@@ -63,16 +64,15 @@ class ObdReadOnlyReader(
                         g.setCharacteristicNotification(ch, true)
                         val cccd = ch.getDescriptor(CCCD_UUID)
                         if (cccd != null) {
-                            cccd.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
-                            g.writeDescriptor(cccd)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                g.writeDescriptor(cccd, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+                            } else {
+                                @Suppress("DEPRECATION")
+                                cccd.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                                @Suppress("DEPRECATION")
+                                g.writeDescriptor(cccd)
+                            }
                         }
-                    }
-                    if ((props and BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0 ||
-                        (props and BluetoothGattCharacteristic.PROPERTY_WRITE) != 0
-                    ) {
-                        // Read-only polling hook: ขยาย DID/CAN Frame ของ GAC Hyptec HT ในขั้นถัดไป
-                        ch.value = "0100\r".toByteArray()
-                        g.writeCharacteristic(ch)
                     }
                 }
             }
