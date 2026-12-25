@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_screen">#071018</color>
+    <color name="bg_card">#0D1D2A</color>
+    <color name="bg_tile">#0B1622</color>
+    <color name="stroke_card">#1D4652</color>
+    <color name="accent_green">#22C55E</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="ring_track">#1E293B</color>
+</resources>
