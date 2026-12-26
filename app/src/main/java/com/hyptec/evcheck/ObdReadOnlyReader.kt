@@ -52,14 +52,20 @@ class ObdReadOnlyReader(
     fun connectBondedVlink() {
         disconnect()
         val btManager = context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
-        val adapter = btManager?.adapter
+        val adapter: BluetoothAdapter? = btManager?.adapter
         if (adapter == null || !adapter.isEnabled) {
             updateBadge("BT OFF")
             return
         }
-
-        // สแกนหา BLE (IOS-VLink) ก่อนเป็นหลัก
         startBleScan(adapter)
+    }
+
+    @SuppressLint("MissingPermission")
+    fun connectDevice(device: BluetoothDevice) {
+        disconnect()
+        val name = device.name ?: "IOS-VLink"
+        updateBadge("CONNECT $name")
+        connectBleDevice(device)
     }
 
     @SuppressLint("MissingPermission")
@@ -178,10 +184,10 @@ class ObdReadOnlyReader(
                 "ATL0",
                 "ATS0",
                 "ATH0",
-                "ATSP6",     // ISO 15765-4 CAN (11 bit, 500 kbaud) ตามค่าจริงของ Hyptec HT
-                "22F190",    // อ่านเลขตัวถัง VIN
-                "0142",      // แรงดันโมดูล / 12V
-                "220101"     // ชุดข้อมูล BMS พื้นฐาน (ขยาย PID เฉพาะรุ่นเพิ่มได้)
+                "ATSP6",
+                "22F190",
+                "0142",
+                "220101"
             )
             for (cmd in commands) {
                 sendCommand(cmd)
